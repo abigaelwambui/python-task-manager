@@ -10,7 +10,9 @@ def validate_task_title(title):
     
 def validate_task_description(description):
     if len(description) <= 0:
-        raise ValueError("Description cannot be empty!")   
+        raise ValueError("Description cannot be empty!") 
+    if len(description) > 500:
+        raise ValueError("Description cannot exceed 500 characters.")  
     if not re.match(r'^[A-Za-z0-9 ,.!?-]+$', description): 
         raise ValueError("Description can only contain letters and spaces")
     
