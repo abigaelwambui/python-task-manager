@@ -23,28 +23,27 @@ def add_task(title, description, due_date):
     
 # Implement mark_task_as_complete function
 def mark_task_as_complete(index, tasks=tasks):
-    # if 0 <= index < len(tasks):
-    #     if tasks[index]["completed"]:
-    #         print("Task already completed")
-    # else:
-    #     print("Invalid task index")
-    
-    found = False
-    for index, task in enumerate(tasks):
-        if (task["title"].casefold() == title.casefold() or str(index + 1) == title.strip()):
-            found = True
+    if 0 <= index < len(tasks):
+        if tasks[index]["completed"]:
+            print("Task already completed")
+    else:
+        print("Invalid task index")
+    # found = False
+    # for index, task in enumerate(tasks):
+    #     if (task["title"].casefold() == title.casefold() or str(index + 1) == title.strip()):
+    #         found = True
 
-            if task["completed"]:
-                print("Task already completed")
+    #         if task["completed"]:
+    #             print("Task already completed")
              
-            else:
-                task["completed"] = True
-                print("Task marked as complete!")
+    #         else:
+    #             task["completed"] = True
+    #             print("Task marked as complete!")
               
-            break
+    #         break
             
-    if not found:
-        print(f"Task {title} is not in tasks list")
+    # if not found:
+    #     print(f"Task {title} is not in tasks list")
 
 
     
