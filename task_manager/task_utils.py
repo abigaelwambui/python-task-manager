@@ -58,13 +58,17 @@ def view_pending_tasks():
  
 
 # Implement calculate_progress function
-def calculate_progress():
+def calculate_progress(tasks):
+    total = len(tasks)
+
+    if total == 0:
+        return 0.0
+
     completed = 0
 
     for task in tasks:
         if task["completed"]:
             completed += 1
 
-    total = len(tasks)
-    progress = f"You have completed {completed} out of {total}"        
+    progress = (completed / total) * 100       
     return progress

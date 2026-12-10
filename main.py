@@ -36,7 +36,7 @@ def main():
                 task_utils.view_pending_tasks()
 
             elif choice == "4":
-                print(task_utils.calculate_progress())
+                print(task_utils.calculate_progress(task_utils.tasks))
 
             elif choice == "5":
                 print("Exiting the program...")
