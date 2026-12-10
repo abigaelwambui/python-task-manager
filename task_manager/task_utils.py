@@ -1,0 +1,70 @@
+from datetime import datetime
+
+# Import validation functions
+from task_manager import validation
+
+# Define tasks list
+tasks = [
+   {
+    "title": "Groceries",
+    "description": "Shop at Market Basket for food", 
+    "due_date": "2024-06-26",
+    "completed": True
+    },
+
+
+]
+
+# Implement add_task function
+def add_task(title, description, due_date):
+    tasks.append({"title": title, "description": description, "due_date": due_date, "completed": False})
+    print("Task added successfully!")
+
+    
+# Implement mark_task_as_complete function
+def mark_task_as_complete(title):
+    found = False
+    for task in tasks:
+        if task["title"].casefold() == title.casefold():
+            found = True
+
+            if task["completed"]:
+                print("Task already completed")
+             
+            else:
+                task["completed"] = True
+                print("Task marked as complete!")
+              
+            break
+            
+    if not found:
+        print(f"Task {title} is not in tasks list")
+
+
+    
+    
+# Implement view_pending_tasks function
+def view_pending_tasks():
+    pending_tasks = 0
+    for task in tasks:
+        if not task["completed"]:
+            print(task["title"])
+            pending_tasks += 1
+
+    if pending_tasks == 0:
+        print("There are no pending tasks.")
+
+
+ 
+
+# Implement calculate_progress function
+def calculate_progress():
+    completed = 0
+
+    for task in tasks:
+        if task["completed"]:
+            completed += 1
+
+    total = len(tasks)
+    progress = f"You have completed {completed} out of {total}"        
+    return progress
