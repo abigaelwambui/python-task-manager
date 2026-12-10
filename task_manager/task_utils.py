@@ -4,19 +4,14 @@ from datetime import datetime
 from task_manager import validation
 
 # Define tasks list
-tasks = [
-   {
-    "title": "Groceries",
-    "description": "Shop at Market Basket for food", 
-    "due_date": "2024-06-26",
-    "completed": True
-    },
-
-
-]
+tasks = []
 
 # Implement add_task function
 def add_task(title, description, due_date):
+    validation.validate_task_title(title)
+    validation.validate_task_description(description)
+    validation.validate_due_date(due_date)
+    
     tasks.append({"title": title, "description": description, "due_date": due_date, "completed": False})
     print("Task added successfully!")
 
@@ -26,6 +21,9 @@ def mark_task_as_complete(index, tasks=tasks):
     if 0 <= index < len(tasks):
         if tasks[index]["completed"]:
             print("Task already completed")
+        else:
+            tasks[index]["completed"] = True
+            print("Task marked as complete!")
     else:
         print("Invalid task index")
     # found = False

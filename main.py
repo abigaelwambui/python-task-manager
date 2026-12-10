@@ -16,18 +16,13 @@ def main():
         try:   
             if choice == "1":
                 title = input("Please the title of the task: ")
-                task_utils.validation.validate_task_title(title)
-
                 description = input("Please enter the task description: ")
-                task_utils.validation.validate_task_description(description)
-
                 due_date = input("Please enter the due date (DD-MM-YYYY): ")
-                task_utils.validation.validate_due_date(due_date)
 
                 task_utils.add_task(title, description, due_date)
 
             elif choice == "2":
-                # title = input("Please the title of the task: ")
+
                 index = int(input("Enter the task number: ")) - 1
 
 
