@@ -22,10 +22,16 @@ def add_task(title, description, due_date):
 
     
 # Implement mark_task_as_complete function
-def mark_task_as_complete(title):
+def mark_task_as_complete(index, tasks=tasks):
+    # if 0 <= index < len(tasks):
+    #     if tasks[index]["completed"]:
+    #         print("Task already completed")
+    # else:
+    #     print("Invalid task index")
+    
     found = False
-    for task in tasks:
-        if task["title"].casefold() == title.casefold():
+    for index, task in enumerate(tasks):
+        if (task["title"].casefold() == title.casefold() or str(index + 1) == title.strip()):
             found = True
 
             if task["completed"]:
@@ -44,11 +50,11 @@ def mark_task_as_complete(title):
     
     
 # Implement view_pending_tasks function
-def view_pending_tasks():
+def view_pending_tasks(tasks=tasks):
     pending_tasks = 0
     for task in tasks:
         if not task["completed"]:
-            print(task["title"])
+            print(task)
             pending_tasks += 1
 
     if pending_tasks == 0:
@@ -58,7 +64,7 @@ def view_pending_tasks():
  
 
 # Implement calculate_progress function
-def calculate_progress(tasks):
+def calculate_progress(tasks=tasks):
     total = len(tasks)
 
     if total == 0:

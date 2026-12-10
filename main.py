@@ -27,10 +27,11 @@ def main():
                 task_utils.add_task(title, description, due_date)
 
             elif choice == "2":
-                title = input("Please the title of the task: ")
-                task_utils.validation.validate_task_title(title)
+                # title = input("Please the title of the task: ")
+                index = int(input("Enter the task number: ")) - 1
 
-                task_utils.mark_task_as_complete(title)
+
+                task_utils.mark_task_as_complete(index)
 
             elif choice == "3":
                 task_utils.view_pending_tasks()
